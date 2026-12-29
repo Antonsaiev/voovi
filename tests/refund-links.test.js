@@ -45,6 +45,8 @@ async function searchRows() {
     assert.equal(calls.length,0,'opening details must not search');
     await searchRows();
     assert.match(calls[0].url,/random_key=key%26value/);
+    assert.equal(tbody.children[0].children[3].textContent,'60 ₽');
+    assert.equal(tbody.children[0].children[4].textContent,'40,01 ₽');
     assert.equal(amount.value,'40.01'); assert.equal(linkButton.disabled,false);
     amount.value='40.02';amount.events.input();assert.equal(linkButton.disabled,true);
     amount.value='30.10';amount.events.input();assert.equal(linkButton.disabled,false);

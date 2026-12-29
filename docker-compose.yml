@@ -153,6 +153,8 @@ services:
     hostname: apisvoovi_tasks
     restart: unless-stopped
     command: python manage.py process_tasks
+    # django-background-tasks handles SIGTSTP on Unix and finishes the current task.
+    stop_signal: SIGTSTP
     stop_grace_period: 1900s
     depends_on:
       db:
@@ -251,6 +253,7 @@ services:
       dockerfile: Dockerfile
     command: python manage.py process_tasks --queue bank_downloads
     restart: unless-stopped
+    stop_signal: SIGTSTP
     stop_grace_period: 1900s
     logging: *bounded-logging
     env_file:
